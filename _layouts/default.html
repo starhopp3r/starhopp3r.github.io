@@ -14,13 +14,15 @@
   <link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest?v=4' | relative_url }}">
   {% comment %} The stylesheet rides in the page itself, with the fonts the first screen needs, so nothing waits on a second request. {% endcomment %}
   {% assign home = false %}{% if page.url == '/' %}{% assign home = true %}{% endif %}
+  {% assign post = false %}{% if page.layout == 'post' %}{% assign post = true %}{% endif %}
+  {% assign italics = false %}{% if post %}{% if page.dek or content contains '<em>' or content contains '<blockquote>' %}{% assign italics = true %}{% endif %}{% endif %}
   <style>{% include style.css %}</style>
   {% comment %} The room is centred against the intro, so a first paint with half the intro would make it jump. This holds that paint until the whole intro has arrived. {% endcomment %}
   {% if home %}<link rel="expect" href="#writing" blocking="render">{% endif %}
   {% comment %} A browser reads a font carried in the page only when text first asks for it, a frame after the first paint. Asking here puts the fonts in that paint. {% endcomment %}
   <script>
     (() => {
-      const carried = ["Geist Serif 400 normal", "Geist Mono Label 400 700 normal"{% if home %}, "Caveat 400 normal"{% endif %}];
+      const carried = ["Crimson Text 400 normal", "JetBrains Mono Label 400 800 normal"{% if home %}, "Caveat 400 normal"{% endif %}{% if post %}, "Crimson Text 600 normal"{% endif %}{% if italics %}, "Crimson Text 400 italic"{% endif %}];
       for (const font of document.fonts) {
         const small = !/^U\+0+-10FFFF$/i.test(font.unicodeRange) || font.family.includes("Label");
         if (small && carried.includes(`${font.family.replace(/"/g, "")} ${font.weight} ${font.style}`)) font.load();

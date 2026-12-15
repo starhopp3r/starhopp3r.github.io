@@ -1,16 +1,36 @@
 {%- comment %}
   The fonts a page's first screen needs ride inside the page as data, so its first paint already has them and no
   text flashes in a system font. _tools/fonts.py makes those small copies; _plugins/inline_fonts.rb puts them in.
-  Text waits for any other font (font-display: block) and never shows in a fallback first.
-  Geist Serif has one cut, Regular: no bold and no italic. Headings and quotations use it as it is; the browser
-  thickens or slants it only for words an essay marks as strong or emphasised.
+  The layout says which ones this page carries (home, post, italics). Text waits for any other font
+  (font-display: block) and never shows in a fallback first.
 {% endcomment -%}
-/* The whole fonts. Browsers fetch one only for what the small copies below leave out: rarer letters and signs, and code. */
+/* The whole fonts. Browsers fetch one only for what the small copies below leave out: accented letters, rarer signs, and code. */
 @font-face {
-  font-family: "Geist Serif";
-  src: url("/assets/fonts/geist-serif/normal-latin.woff2") format("woff2");
+  font-family: "Crimson Text";
+  src: url("/assets/fonts/crimson-text/normal-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("/assets/fonts/crimson-text/italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("/assets/fonts/crimson-text/semibold-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("/assets/fonts/crimson-text/semibold-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
   font-display: block;
 }
 @font-face {
@@ -21,27 +41,43 @@
   font-display: block;
 }
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/assets/fonts/geist-mono/normal-latin.woff2") format("woff2");
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono/normal-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 800;
   font-display: block;
 }
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/assets/fonts/geist-mono/italic-latin.woff2") format("woff2");
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono/italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: block;
+}
+/* The letters, digits and punctuation of English prose, about two thirds the size of the whole font. Every page carries the normal one; essays carry the others. */
+@font-face {
+  font-family: "Crimson Text";
+  src: url("{{ '/assets/fonts/crimson-text/normal-basic.woff2' | font_src: true }}") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+00E0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("{{ '/assets/fonts/crimson-text/italic-basic.woff2' | font_src: italics }}") format("woff2");
   font-style: italic;
   font-weight: 400;
   font-display: block;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+00E0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
 }
-/* The letters, digits and punctuation of English prose, three quarters the size of the whole font. Every page carries it. */
 @font-face {
-  font-family: "Geist Serif";
-  src: url("{{ '/assets/fonts/geist-serif/normal-basic.woff2' | font_src: true }}") format("woff2");
+  font-family: "Crimson Text";
+  src: url("{{ '/assets/fonts/crimson-text/semibold-basic.woff2' | font_src: post }}") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-display: block;
-  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+00E0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2192;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00AE, U+00B0, U+00B7, U+00D7, U+00E0-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
 }
 /* Just the letters of the wordmark, a fifth of the full font. The home page carries it. */
 @font-face {
@@ -52,12 +88,12 @@
   font-display: block;
   unicode-range: U+0020, U+004E, U+0052, U+0061, U+0064, U+0065, U+0067, U+0068, U+0069, U+006B, U+006C, U+006E, U+0072, U+0076;
 }
-/* Tags, links and other labels: plain ASCII, a little over half the whole font. Every page carries it. */
+/* Tags, links and other labels: plain ASCII without the code ligatures, a quarter of the whole font. Every page carries it. */
 @font-face {
-  font-family: "Geist Mono Label";
-  src: url("{{ '/assets/fonts/geist-mono/labels.woff2' | font_src: true }}") format("woff2");
+  font-family: "JetBrains Mono Label";
+  src: url("{{ '/assets/fonts/jetbrains-mono/labels.woff2' | font_src: true }}") format("woff2");
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 800;
   font-display: block;
 }
 
@@ -85,9 +121,9 @@
   --sy-number: #9c4a12;
   --sy-name: #1d4f96;
   --divider-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C12.7 8.6 15.4 11.3 21.5 12 15.4 12.7 12.7 15.4 12 21.5 11.3 15.4 8.6 12.7 2.5 12 8.6 11.3 11.3 8.6 12 2.5Z' fill='none' stroke='%23f28b82' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --serif: "Geist Serif", Georgia, "Times New Roman", serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --label: "Geist Mono Label", var(--mono);
+  --serif: "Crimson Text", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --label: "JetBrains Mono Label", var(--mono);
   --script: "Caveat", "Bradley Hand", "Segoe Print", cursive;
   scroll-padding-top: 2rem;
   -webkit-text-size-adjust: 100%;
@@ -95,7 +131,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 var(--serif); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--serif); -webkit-font-smoothing: antialiased; }
 ::selection, mark { background: var(--highlight); color: #000; }
 a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 140ms ease; }
 a[href^="http://"], a[href^="https://"] { text-decoration-style: dotted; }
@@ -111,7 +147,7 @@ h1, h2, h3, h4 { font-weight: 400; }
 /* A narrow centred page under a breadcrumb trail. */
 .site-shell { width: min(100% - 48px, 736px); margin-inline: auto; padding: 80px 0 96px; }
 .site-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
-.breadcrumb { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; min-width: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.breadcrumb { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .breadcrumb [aria-current] { overflow-wrap: anywhere; }
 
 /* Home: a wordmark, then the essays and books filed in a tabbed folder. */
@@ -119,20 +155,20 @@ h1, h2, h3, h4 { font-weight: 400; }
 .wordmark { font: 400 60px/1.1 var(--script); color: var(--ink); }
 .tagline { margin-top: 6px; color: var(--muted); }
 /* The room is pixel art, two screen pixels to each of its own, so it stays crisp. */
-.intro { display: flex; align-items: center; gap: 32px; margin-bottom: 28px; line-height: 1.6; }
+.intro { display: flex; align-items: center; gap: 32px; margin-bottom: 28px; line-height: 1.5; }
 .intro picture { flex: none; }
 .intro img { display: block; image-rendering: pixelated; }
 .intro p + p { margin-top: 10px; }
 .folder-tabs { display: flex; gap: 8px; padding-inline: 8px; }
-.folder-tab { position: relative; margin-bottom: -1px; padding: 1px 9px; border: 1px solid var(--frame); background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1.75; }
+.folder-tab { position: relative; margin-bottom: -1px; padding: 1px 9px; border: 1px solid var(--frame); background: var(--surface); color: var(--muted); font-size: 14px; line-height: 1.5; }
 .folder-tab:hover { color: var(--ink); }
 .folder-tab[aria-selected="true"] { z-index: 1; border-bottom-color: var(--bg); background: var(--bg); color: var(--ink); }
 .folder { padding: 24px 32px; border: 1px solid var(--frame); }
 .essay-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .essay-row { display: flex; align-items: baseline; align-items: last baseline; gap: 8px; }
-.essay-row h3 { min-width: 0; font-size: 15px; line-height: 1.8; }
+.essay-row h3 { min-width: 0; font-size: 18px; line-height: 1.5; }
 .leader { flex: 1 1 24px; min-width: 24px; border-bottom: 1px dotted var(--line); }
-.essay-row time { flex-shrink: 0; font-size: 12px; color: var(--muted); }
+.essay-row time { flex-shrink: 0; font-size: 13px; color: var(--muted); }
 
 .shelf-note { margin-bottom: 28px; color: var(--muted); }
 /* Books stand on a shelf that spans the folder: every cover is one size, a 2:3 board, and casts a soft shadow. */
@@ -145,15 +181,17 @@ a.book-cover:hover { transform: translateY(-4px); box-shadow: 0 1px 1px rgb(0 0 
 
 /* Essays: one reading column. */
 .post-header { margin-bottom: 40px; }
-.post-header h1 { font-size: 28px; line-height: 1.25; text-wrap: balance; }
-.post-dek { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--muted); }
-.post-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 10px; font-size: 13px; line-height: 1.7; color: var(--muted); }
-.post-body { min-width: 0; font-size: 16px; line-height: 1.7; overflow-wrap: break-word; counter-reset: figure; }
+.post-header h1 { font-size: 30px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.post-dek { margin-top: 8px; font-size: 19px; font-style: italic; line-height: 1.5; color: var(--muted); }
+.post-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.post-body { min-width: 0; font-size: 19px; line-height: 1.6; overflow-wrap: break-word; counter-reset: figure; }
 .post-body p, .post-body ul, .post-body ol { margin: 0 0 16px; }
-.post-body h2 { margin: 44px 0 14px; font-size: 26px; line-height: 1.3; }
-.post-body h3 { margin: 34px 0 12px; font-size: 21px; line-height: 1.4; }
-.post-body h4 { margin: 26px 0 8px; font-size: 18px; line-height: 1.5; }
+.post-body h2 { margin: 44px 0 14px; font-size: 30px; font-weight: 600; line-height: 1.25; }
+.post-body h3 { margin: 34px 0 12px; font-size: 24px; line-height: 1.375; }
+.post-body h4 { margin: 26px 0 8px; font-size: 21px; line-height: 1.4; }
 .post-body .heading-anchor { margin-right: 8px; font: 400 .85em var(--label); color: var(--mark); text-decoration: none; }
+/* Deeper headings join their hashes with a code ligature, which only the whole font has. */
+.post-body :is(h3, h4) .heading-anchor { font-family: var(--mono); }
 .heading-anchor:hover { color: var(--accent-hover); }
 .post-body a:not(.heading-anchor) { color: var(--accent); }
 .post-body a:not(.heading-anchor):hover { color: var(--accent-hover); }
@@ -161,14 +199,12 @@ a.book-cover:hover { transform: translateY(-4px); box-shadow: 0 1px 1px rgb(0 0 
 .post-body ol { list-style: decimal outside; padding-left: 24px; }
 .post-body li + li { margin-top: 8px; }
 .post-body li p { margin-bottom: 8px; }
-.post-body blockquote { position: relative; margin: 24px 0 16px; padding-left: 2.6rem; }
+.post-body blockquote { position: relative; margin: 24px 0 16px; padding-left: 2.6rem; font-style: italic; }
 .post-body blockquote::before { content: "“"; position: absolute; top: .02em; left: 0; font: normal 2.6em/1 var(--serif); color: var(--ornament); }
 .post-body blockquote p:last-child { margin: 0; }
 .post-body strong { font-weight: 600; }
-/* A slanted word leans into the space after it. */
-.post-body em { padding-right: .06em; }
 .post-body img { display: block; max-width: 100%; height: auto; margin: 24px auto 0; }
-.post-body img + em { display: block; max-width: 46rem; margin: 8px auto 0; font-size: 12.5px; font-style: normal; line-height: 1.7; text-align: center; color: var(--muted); }
+.post-body img + em { display: block; max-width: 46rem; margin: 8px auto 0; font-size: 14px; font-style: normal; line-height: 1.6; text-align: center; color: var(--muted); }
 .post-body img + em::before { counter-increment: figure; content: "Figure " counter(figure) "."; margin-right: 8px; font: 700 11px var(--label); color: var(--ink); }
 .post-body iframe { display: block; max-width: 100%; border: 0; }
 .embed-youtube { margin: 24px 0; }
@@ -188,11 +224,11 @@ a.book-cover:hover { transform: translateY(-4px); box-shadow: 0 1px 1px rgb(0 0 
 .post-body :is(h2, h3, h4) + * { margin-top: 0; }
 .post-body :is(h2, h3, h4) + p > img:first-child { margin-top: 0; }
 .post-body sup { font-size: .7em; }
-.footnotes { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.footnotes { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 /* Code, mathematics, and tables stay inside the reading column. */
 code, pre { font-family: var(--mono); }
-:not(pre) > code { padding: 0 4px; border: 1px solid var(--line); background: var(--surface); font-size: .85em; }
+:not(pre) > code { padding: 0 4px; border: 1px solid var(--line); background: var(--surface); font-size: .75em; }
 pre { margin: 0; padding: 16px; overflow-x: auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; line-height: 1.6; white-space: pre; }
 pre code { font-size: 1em; background: none; }
 .highlighter-rouge, .post-body > pre { margin: 24px 0; }
@@ -207,13 +243,13 @@ pre code { font-size: 1em; background: none; }
 .highlight .na, .highlight .nb, .highlight .nc, .highlight .nf, .highlight .nn, .highlight .nt { color: var(--sy-name); }
 .highlight .err { color: var(--tag); }
 .table-wrap { max-width: 100%; overflow-x: auto; margin: 28px 0; }
-.table-scroll-hint { display: none; padding: 8px 0; font-size: 12.5px; color: var(--muted); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+.table-scroll-hint { display: none; padding: 8px 0; font-size: 14px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
 th, td { min-width: 100px; padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
-th { background: var(--surface); font-weight: 400; }
+th { background: var(--surface); font-weight: 600; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .4em 0; }
 /* The browser draws MathML itself, so a formula needs no script. */
-math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.1em; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: .95em; }
 .math-block { margin: 24px 0; overflow-x: auto; overflow-y: hidden; }
 
 /* Native dialog provides focus trapping and Escape to close. */
@@ -229,7 +265,7 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.1em; }
 .image-lightbox-close:active { background: var(--close-active); }
 .image-lightbox-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .image-lightbox-image { display: block; max-width: 100%; max-height: 75dvh; width: auto; height: auto; margin: auto; object-fit: contain; cursor: zoom-out; }
-.image-lightbox-caption { max-width: 52rem; margin: 20px auto 0; color: var(--muted); font-size: 14px; line-height: 1.7; text-align: center; }
+.image-lightbox-caption { max-width: 52rem; margin: 20px auto 0; color: var(--muted); font-size: 16px; line-height: 1.6; text-align: center; }
 
 /* Biography shares the essay type. */
 .bracket-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font: 600 13px/1.5 var(--label); }
@@ -238,7 +274,7 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.1em; }
 
 /* The home page gives up its top margin as the window gets shorter, so the essays fit without a scrollbar. Each essay takes 31px. */
 @media (min-width: 641px) {
-  .page-home .site-shell { padding-block: clamp(24px, calc(100vh - {{ site.posts.size | times: 31 | plus: 536 }}px), 80px) 24px; }
+  .page-home .site-shell { padding-block: clamp(24px, calc(100vh - {{ site.posts.size | times: 31 | plus: 578 }}px), 80px) 24px; }
 }
 @media (max-width: 640px) {
   :root { scroll-padding-top: 1.4rem; }
@@ -248,7 +284,7 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.1em; }
   .page-home .site-shell { padding-top: 0; }
   .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-block: 20px 16px; }
   .masthead { margin-bottom: 14px; }
-  .intro { flex: 1; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 0; line-height: 1.55; }
+  .intro { flex: 1; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 0; font-size: 17px; line-height: 1.45; }
   .intro p + p, .bracket-links { margin-top: 8px; }
   .intro picture { position: relative; flex: 1 1 0; min-height: 108px; }
   .intro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -259,10 +295,10 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.1em; }
   .essay-row { flex-wrap: wrap; row-gap: 0; }
   .essay-row h3 { flex-basis: 100%; }
   .post-header { margin-bottom: 32px; }
-  .post-header h1 { font-size: 24px; text-wrap: initial; }
-  .post-body h2 { font-size: 22px; margin-top: 36px; }
-  .post-body h3 { font-size: 19px; }
-  .post-body h4 { font-size: 17px; }
+  .post-header h1 { font-size: 28px; text-wrap: initial; }
+  .post-body h2 { font-size: 26px; margin-top: 36px; }
+  .post-body h3 { font-size: 22px; }
+  .post-body h4 { font-size: 20px; }
   .post-body blockquote { padding-left: 2rem; }
   pre { padding: 14px; font-size: 12px; }
   .copy-code { min-height: 32px; min-width: 52px; }
