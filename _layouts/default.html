@@ -15,6 +15,8 @@
   {% comment %} The stylesheet rides in the page itself, with the fonts the first screen needs, so nothing waits on a second request. {% endcomment %}
   {% assign home = false %}{% if page.url == '/' %}{% assign home = true %}{% endif %}
   <style>{% include style.css %}</style>
+  {% comment %} The room is centred against the intro, so a first paint with half the intro would make it jump. This holds that paint until the whole intro has arrived. {% endcomment %}
+  {% if home %}<link rel="expect" href="#writing" blocking="render">{% endif %}
   {% comment %} A browser reads a font carried in the page only when text first asks for it, a frame after the first paint. Asking here puts the fonts in that paint. {% endcomment %}
   <script>
     (() => {
