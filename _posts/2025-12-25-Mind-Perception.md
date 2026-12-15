@@ -67,7 +67,7 @@ This asymmetry explains why our minds constantly overestimate the presence of ag
 The urge to detect agents likely contributed to early religious thought. In Upper Paleolithic shamanistic practice, the line between human and non-human agents was fluid. Cave art depicting therianthropes, figures that are part human and part animal, suggests that our ancestors attributed complex mental states and intentions to the natural world.
 
 ![img](/assets/img/therianthrope.png)
-_Earliest depiction of a therianthrope, showing a human figure with a tail, created 43,900 years ago (Source: Ratno Sardi)_
+_Earliest depiction of a therianthrope (Source: Ratno Sardi)_
 
 Over time, this grew into the worship of nature deities, particularly during the Bronze and Iron Ages, when people personified natural elements as gods. The Egyptian Geb represented the earth, the Mesopotamian Enki water, the Vedic Agni fire, the Chinese Feng Bo wind, and the Greek Aether the upper sky.
 
